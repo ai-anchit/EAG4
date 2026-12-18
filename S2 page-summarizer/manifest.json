@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Page Summarizer (Gemini / Groq)",
+  "version": "2.2",
+  "description": "Summarize the current page with Gemini or Groq (gpt-oss-120b). Streams the reply and validates JSON output.",
+  "permissions": ["storage", "unlimitedStorage", "activeTab", "scripting", "downloads"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*"
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Summarize this page" }
+}
