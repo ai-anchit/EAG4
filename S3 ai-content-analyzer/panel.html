@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>AI Video Highlighter</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header>
+      <h1>AI Video Highlighter</h1>
+      <button id="toggle-settings" class="quiet" type="button">Settings</button>
+    </header>
+
+    <main id="settings" hidden>
+      <h2>Settings</h2>
+      <form id="settings-form" autocomplete="off">
+        <label for="key">Gemini API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" />
+        <p id="key-state" class="note"></p>
+        <label for="model">Model name</label>
+        <input id="model" type="text" spellcheck="false" />
+        <p class="note">Change this if Google renames or retires the model.</p>
+        <div class="row">
+          <button type="submit" class="primary">Save</button>
+          <button id="test" type="button">Test key</button>
+          <button id="remove" type="button">Remove key</button>
+        </div>
+        <p id="settings-message" role="status"></p>
+      </form>
+      <p class="note">
+        Your key is stored in this Chrome profile, unencrypted, and is sent only to Google. It never appears in the log.
+        Remove it before you share this profile. Test key sends one very short request to Gemini.
+      </p>
+      <p class="note">
+        A scan sends the video's title, tags, and parts of the video and channel descriptions to Gemini. On Google's free
+        tier, Google may use that data to improve its products.
+      </p>
+    </main>
+
+    <main id="scanner" hidden>
+      <div class="controls">
+        <button id="scan" class="primary" type="button">Check this video</button>
+        <button id="stop" type="button" hidden>Stop</button>
+        <label class="check"><input id="footage" type="checkbox" /> Check 15 seconds of the footage</label>
+      </div>
+      <p id="status" role="status">Open a YouTube video, then check it. On other pages, the first video is checked.</p>
+      <p id="summary" hidden></p>
+
+      <section id="results-section" hidden>
+        <h2>Results</h2>
+        <p id="totals" class="note"></p>
+        <ul id="results"></ul>
+        <div id="footage-offer" hidden>
+          <button id="add-footage" class="primary" type="button">Check the footage too</button>
+          <p class="note">Watches 15 seconds and updates this score. It takes 1 Gemini request, and nothing else is checked again.</p>
+        </div>
+        <p class="note">These are estimates from the evidence shown, not proof.</p>
+      </section>
+
+      <section id="log-section" hidden>
+        <div class="row between">
+          <h2>LLM queries</h2>
+          <button id="copy" type="button">Copy full log</button>
+        </div>
+        <div id="log"></div>
+      </section>
+    </main>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

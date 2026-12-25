@@ -1,0 +1,35 @@
+[data-avh] { position: relative; --avh: #a85500; --icon: "?"; }
+[data-avh="red"] { --avh: #d00000; --icon: "\26A0\FE0E"; }
+[data-avh="green"] { --avh: #0b7a2f; --icon: "\2713"; }
+
+[data-avh] yt-thumbnail-view-model,
+[data-avh] ytd-thumbnail {
+  outline: 4px solid var(--avh);
+  outline-offset: 0;
+  border-radius: 12px;
+}
+
+/* The tag. Red ones are the largest. */
+.avh-badge { position: absolute; top: 10px; left: 10px; z-index: 60; font-family: Roboto, Arial, sans-serif; }
+.avh-label {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 2px solid #fff; border-radius: 8px;
+  background: var(--avh); color: #fff; font-size: 15px; line-height: 20px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 55%); cursor: help;
+}
+.avh-label::before { content: var(--icon); font-size: 17px; font-weight: 900; }
+[data-avh="red"] > .avh-badge > .avh-label { font-size: 19px; line-height: 26px; font-weight: 800; }
+[data-avh="red"] > .avh-badge > .avh-label::before { font-size: 21px; }
+.avh-badge:hover { z-index: 100; }
+
+.avh-tip {
+  position: fixed; z-index: 10000; width: 300px; box-sizing: border-box; padding: 12px 14px; border-radius: 8px;
+  background: #202124; color: #fff; font: 14px/20px Roboto, Arial, sans-serif; box-shadow: 0 2px 10px rgb(0 0 0 / 40%);
+  pointer-events: none;
+}
+.avh-tip > div + div { margin-top: 6px; }
+
+/* The open video: the tag sits in its own row above the title. */
+#title[data-avh] > .avh-badge { position: static; margin: 4px 0 10px; }
+
+/* The preview player that opens on hover. It stays in the page when closed, so hide its tag then. */
+ytd-video-preview:not(.ytdVideoPreviewActive) > .avh-badge { display: none; }
